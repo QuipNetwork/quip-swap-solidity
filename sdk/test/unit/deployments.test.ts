@@ -34,6 +34,9 @@ function codeOf(fn: () => unknown): string {
 const BASE_MAINNET = 8453n
 const BASE_SEPOLIA = 84_532n
 const OP_SEPOLIA = 11_155_420n
+const ETHEREUM = 1n
+const BNB_CHAIN = 56n
+const BNB_TESTNET = 97n
 
 /** The canonical quip WalletFactory proxy — the same address on every chain. */
 /** Per family, mirroring DeployConstants.MAINNET_WALLET_FACTORY / TESTNET_WALLET_FACTORY. */
@@ -41,6 +44,9 @@ const CANONICAL_WALLET_FACTORY: Record<string, Address> = {
   [BASE_MAINNET.toString()]: '0xA2B2F71456a799FCf4EF7A3111c4B96b3e928cc8',
   [BASE_SEPOLIA.toString()]: '0xA2B2F71456a799FCf4EF7A3111c4B96b3e928cc8',
   [OP_SEPOLIA.toString()]: '0xA2B2F71456a799FCf4EF7A3111c4B96b3e928cc8',
+  [ETHEREUM.toString()]: '0xA2B2F71456a799FCf4EF7A3111c4B96b3e928cc8',
+  [BNB_CHAIN.toString()]: '0xA2B2F71456a799FCf4EF7A3111c4B96b3e928cc8',
+  [BNB_TESTNET.toString()]: '0xA2B2F71456a799FCf4EF7A3111c4B96b3e928cc8',
 }
 
 describe('resolveDeployment — shipped state', () => {
@@ -66,7 +72,7 @@ describe('resolveDeployment — shipped state', () => {
   })
 
   it('throws UNKNOWN_DEPLOYMENT for any unrecorded chain without an override', () => {
-    expect(codeOf(() => resolveDeployment(1n))).toBe('UNKNOWN_DEPLOYMENT')
+    expect(codeOf(() => resolveDeployment(10n))).toBe('UNKNOWN_DEPLOYMENT')
     expect(codeOf(() => resolveDeployment(42_161n))).toBe('UNKNOWN_DEPLOYMENT')
   })
 
@@ -124,12 +130,13 @@ describe('registry drift — version label governs the address', () => {
    * 84532 and 11155420 originally shipped wired to a testnet-only WalletFactory
    * duplicate (breaking the wallet commit route with `NotQuipWallet`) and were
    * recorded not-live; both were redeployed under a bumped version label. Every
-   * registry row must now be live under its family's canonical factory — if a
+   * chain listed here must be live under its family's canonical factory (Sepolia
+   * is registered but not deployed yet, so it is left out) — if a
    * future `make sync-registry` demotes a chain, this failure is the alarm.
    * (It is also red, by design, between a label bump and the redeploy.)
    */
   it('records every chain as live under the canonical wallet factory', () => {
-    for (const chainId of [BASE_MAINNET, BASE_SEPOLIA, OP_SEPOLIA]) {
+    for (const chainId of [BASE_MAINNET, BASE_SEPOLIA, OP_SEPOLIA, ETHEREUM, BNB_CHAIN, BNB_TESTNET]) {
       const row = registryRows.find(r => r.chainId === chainId)
       expect(row?.deployed, `chain ${chainId} is not live`).toBe(true)
       expect(resolveDeployment(chainId).walletFactory).toBe(CANONICAL_WALLET_FACTORY[chainId.toString()])

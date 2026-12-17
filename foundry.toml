@@ -83,6 +83,10 @@ solady = "0.1.26"
 base = "${API_URL_BASE}"
 base_sepolia = "${API_URL_BASE_SEPOLIA}"
 op_sepolia = "${API_URL_OP_SEPOLIA}"
+mainnet = "${API_URL_MAINNET}"
+sepolia = "${API_URL_SEPOLIA}"
+bsc = "${API_URL_BSC}"
+bsc_testnet = "${API_URL_BSC_TESTNET}"
 
 # No explicit `url`: forge then uses the Etherscan API V2 multichain endpoint
 # (the old per-chain V1 URLs are deprecated and return NOTOK).
@@ -90,5 +94,9 @@ op_sepolia = "${API_URL_OP_SEPOLIA}"
 base = { key = "${ETHERSCAN_API_KEY}", chain = 8453 }
 base_sepolia = { key = "${ETHERSCAN_API_KEY}", chain = 84532 }
 op_sepolia = { key = "${ETHERSCAN_API_KEY}", chain = 11155420 }
+mainnet = { key = "${ETHERSCAN_API_KEY}", chain = 1 }
+sepolia = { key = "${ETHERSCAN_API_KEY}", chain = 11155111 }
+bsc = { key = "${ETHERSCAN_API_KEY}", chain = 56 }
+bsc_testnet = { key = "${ETHERSCAN_API_KEY}", chain = 97 }
 
 # See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options

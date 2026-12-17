@@ -25,10 +25,9 @@
  * by `make sync-registry` run against a live RPC, and it means more than "has
  * code": sync also checks the live `WALLET_FACTORY` immutable against the one
  * the scripts compile in, because a CREATE3 address ignores init code and so
- * proves nothing about WHAT is deployed at it. That check is why Base Sepolia
- * and OP Sepolia currently read `false` — an Omnibus is live at their address,
- * but wired to a non-canonical WalletFactory, so the wallet commit route
- * rejects otherwise-valid wallets with `NotQuipWallet`. {@link resolveDeployment}
+ * proves nothing about WHAT is deployed at it. An Omnibus wired to a
+ * non-canonical WalletFactory would reject otherwise-valid wallets on the
+ * wallet commit route with `NotQuipWallet`. {@link resolveDeployment}
  * refuses to hand out a row like that; {@link registryRows} still exposes it.
  */
 import {isAddress, zeroAddress} from 'viem'
