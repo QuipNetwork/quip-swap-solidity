@@ -10,7 +10,7 @@ import {IERC721Receiver} from '@openzeppelin-contracts-5.7.0/token/ERC721/IERC72
 import {IERC165} from '@openzeppelin-contracts-5.7.0/utils/introspection/IERC165.sol';
 import {
   IERC7913SignatureVerifier
-} from '@quip.network/hashsigs-solidity-0.3.0/contracts/interfaces/IERC7913SignatureVerifier.sol';
+} from '@quip.network/hashsigs-solidity-0.4.0/contracts/interfaces/IERC7913SignatureVerifier.sol';
 import {EfficientHashLib} from 'solady-0.1.26/utils/EfficientHashLib.sol';
 import {SafeTransferLib} from 'solady-0.1.26/utils/SafeTransferLib.sol';
 

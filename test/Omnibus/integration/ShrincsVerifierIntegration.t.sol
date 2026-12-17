@@ -5,10 +5,10 @@ import {Terms} from '../../../src/TermsLib.sol';
 import {CommitAuth, IOmnibus, LockState} from '../../../src/interfaces/IOmnibus.sol';
 import {AuthHelper} from '../../utils/AuthHelper.sol';
 import {OmnibusTest} from '../Omnibus.t.sol';
-import {SHRINCS} from '@quip.network/hashsigs-solidity-0.3.0/contracts/SHRINCS.sol';
-import {SHRINCSVerifier} from '@quip.network/hashsigs-solidity-0.3.0/contracts/SHRINCSVerifier.sol';
-import {SHRINCSTestCodec} from '@quip.network/hashsigs-solidity-0.3.0/test/helpers/SHRINCSTestCodec.sol';
-import {SHRINCSTestSigner} from '@quip.network/hashsigs-solidity-0.3.0/test/helpers/SHRINCSTestSigner.sol';
+import {SHRINCS} from '@quip.network/hashsigs-solidity-0.4.0/contracts/SHRINCS.sol';
+import {SHRINCSVerifier} from '@quip.network/hashsigs-solidity-0.4.0/contracts/SHRINCSVerifier.sol';
+import {SHRINCSTestCodec} from '@quip.network/hashsigs-solidity-0.4.0/test/helpers/SHRINCSTestCodec.sol';
+import {SHRINCSTestSigner} from '@quip.network/hashsigs-solidity-0.4.0/test/helpers/SHRINCSTestSigner.sol';
 
 /// @dev minimal concrete instance of the abstract profile base (mirrors the
 /// dependency's own test harness): the stateful verify path is
