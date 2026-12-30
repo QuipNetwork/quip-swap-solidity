@@ -9,6 +9,20 @@
       "walletFactory": "0xA2B2F71456a799FCf4EF7A3111c4B96b3e928cc8"
     },
     {
+      "chainId": 1,
+      "deployed": true,
+      "omnibus": "0xA7955981D5759a799267063110Be0F7AeCc26F8A",
+      "version": "QUIP:Omnibus:v1.0.0-beta.3",
+      "walletFactory": "0xA2B2F71456a799FCf4EF7A3111c4B96b3e928cc8"
+    },
+    {
+      "chainId": 56,
+      "deployed": true,
+      "omnibus": "0xA7955981D5759a799267063110Be0F7AeCc26F8A",
+      "version": "QUIP:Omnibus:v1.0.0-beta.3",
+      "walletFactory": "0xA2B2F71456a799FCf4EF7A3111c4B96b3e928cc8"
+    },
+    {
       "chainId": 84532,
       "deployed": true,
       "omnibus": "0xA7955981D5759a799267063110Be0F7AeCc26F8A",
@@ -17,6 +31,20 @@
     },
     {
       "chainId": 11155420,
+      "deployed": true,
+      "omnibus": "0xA7955981D5759a799267063110Be0F7AeCc26F8A",
+      "version": "QUIP:Omnibus:v1.0.0-beta.3",
+      "walletFactory": "0xA2B2F71456a799FCf4EF7A3111c4B96b3e928cc8"
+    },
+    {
+      "chainId": 11155111,
+      "deployed": false,
+      "omnibus": "0xA7955981D5759a799267063110Be0F7AeCc26F8A",
+      "version": "QUIP:Omnibus:v1.0.0-beta.3",
+      "walletFactory": "0xA2B2F71456a799FCf4EF7A3111c4B96b3e928cc8"
+    },
+    {
+      "chainId": 97,
       "deployed": true,
       "omnibus": "0xA7955981D5759a799267063110Be0F7AeCc26F8A",
       "version": "QUIP:Omnibus:v1.0.0-beta.3",

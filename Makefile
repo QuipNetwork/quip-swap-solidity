@@ -146,6 +146,17 @@ activate-verifier: ## Activate an ERC-7913 verifier on the deployed Omnibus (own
 		--rpc-url $(RPC_URL) \
 		--broadcast
 
+.PHONY: deactivate-verifier
+deactivate-verifier: ## Deactivate a verifier on the deployed Omnibus (owner action; run activate-verifier for its replacement first). Usage: make deactivate-verifier RPC=API_URL_BASE_SEPOLIA VERIFIER=0x...
+	forge script script/DeactivateVerifier.s.sol \
+		--sig 'run(address)' $(VERIFIER) \
+		--rpc-url $(RPC_URL) \
+		--broadcast
+
+.PHONY: check-rollout
+check-rollout: ## Read-only check of the whole stack on one chain (no key). Usage: make check-rollout RPC=API_URL_BASE_SEPOLIA
+	@script/check-rollout.sh $(RPC_URL)
+
 # ── Per-chain convenience targets (map to foundry.toml [rpc_endpoints] aliases) ──
 # EXPECTED_CHAIN_ID is pinned inline so a mistyped rpc alias aborts before
 # broadcasting rather than deploying to the wrong chain.
@@ -179,6 +190,62 @@ deploy-op-sepolia: ## Deploy Omnibus to OP Sepolia + broadcast + verify (reads e
 		--private-key $(DEPLOYER_PK) \
 		--broadcast \
 		--verify
+
+.PHONY: deploy-mainnet
+deploy-mainnet: ## Deploy Omnibus to Ethereum MAINNET + broadcast + verify (reads env from .env)
+	@$(FOUNDRY_PROD) EXPECTED_CHAIN_ID=1 forge script script/DeployMainnet.s.sol \
+		--rpc-url mainnet \
+		--private-key $(DEPLOYER_PK) \
+		--broadcast \
+		--verify
+
+.PHONY: deploy-mainnet-dry
+deploy-mainnet-dry: ## Dry run the Ethereum MAINNET deployment (no broadcast; runs every pre-broadcast gate)
+	@$(FOUNDRY_PROD) EXPECTED_CHAIN_ID=1 forge script script/DeployMainnet.s.sol \
+		--rpc-url mainnet \
+		--private-key $(DEPLOYER_PK)
+
+.PHONY: deploy-bsc
+deploy-bsc: ## Deploy Omnibus to BNB Chain MAINNET + broadcast + verify (reads env from .env)
+	@$(FOUNDRY_PROD) EXPECTED_CHAIN_ID=56 forge script script/DeployMainnet.s.sol \
+		--rpc-url bsc \
+		--private-key $(DEPLOYER_PK) \
+		--broadcast \
+		--verify
+
+.PHONY: deploy-bsc-dry
+deploy-bsc-dry: ## Dry run the BNB Chain MAINNET deployment (no broadcast; runs every pre-broadcast gate)
+	@$(FOUNDRY_PROD) EXPECTED_CHAIN_ID=56 forge script script/DeployMainnet.s.sol \
+		--rpc-url bsc \
+		--private-key $(DEPLOYER_PK)
+
+.PHONY: deploy-sepolia
+deploy-sepolia: ## Deploy Omnibus to Sepolia + broadcast + verify (reads env from .env)
+	@$(FOUNDRY_PROD) EXPECTED_CHAIN_ID=11155111 forge script script/DeployTestnet.s.sol \
+		--rpc-url sepolia \
+		--private-key $(DEPLOYER_PK) \
+		--broadcast \
+		--verify
+
+.PHONY: deploy-sepolia-dry
+deploy-sepolia-dry: ## Dry run the Sepolia deployment (no broadcast; runs every pre-broadcast gate)
+	@$(FOUNDRY_PROD) EXPECTED_CHAIN_ID=11155111 forge script script/DeployTestnet.s.sol \
+		--rpc-url sepolia \
+		--private-key $(DEPLOYER_PK)
+
+.PHONY: deploy-bsc-testnet
+deploy-bsc-testnet: ## Deploy Omnibus to BNB Chain testnet + broadcast + verify (reads env from .env)
+	@$(FOUNDRY_PROD) EXPECTED_CHAIN_ID=97 forge script script/DeployTestnet.s.sol \
+		--rpc-url bsc_testnet \
+		--private-key $(DEPLOYER_PK) \
+		--broadcast \
+		--verify
+
+.PHONY: deploy-bsc-testnet-dry
+deploy-bsc-testnet-dry: ## Dry run the BNB Chain testnet deployment (no broadcast; runs every pre-broadcast gate)
+	@$(FOUNDRY_PROD) EXPECTED_CHAIN_ID=97 forge script script/DeployTestnet.s.sol \
+		--rpc-url bsc_testnet \
+		--private-key $(DEPLOYER_PK)
 
 # ==============================================================================
 # TypeScript SDK (sdk/)

@@ -65,15 +65,19 @@ library DeployConstants {
   ///      an RPC outside this set aborts before broadcasting, which is the
   ///      failure a split script alone does not prevent.
   function mainnetChains() internal pure returns (uint256[] memory chains) {
-    chains = new uint256[](1);
+    chains = new uint256[](3);
     chains[0] = 8453; // Base
+    chains[1] = 1; // Ethereum
+    chains[2] = 56; // BNB Chain
   }
 
   /// @notice Chains the TESTNET label deploys to.
   function testnetChains() internal pure returns (uint256[] memory chains) {
-    chains = new uint256[](2);
+    chains = new uint256[](4);
     chains[0] = 84_532; // Base Sepolia
     chains[1] = 11_155_420; // OP Sepolia
+    chains[2] = 11_155_111; // Sepolia
+    chains[3] = 97; // BNB Chain testnet
   }
 
   /// @notice Whether `chainId` is a mainnet target.

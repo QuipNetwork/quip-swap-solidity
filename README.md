@@ -86,3 +86,7 @@ make deploy-dry-wrong-signer RPC=API_URL_BASE_SEPOLIA # and confirm the negative
 ```
 
 If either disagrees with the registry, the salt construction is wrong — stop and fix it before spending gas. Recovery from a mistake is bumping the entropy label (new salt → new, unoccupied address); squatting cannot burn a salt, so this only ever covers your own errors.
+
+## License
+
+The contracts, deploy scripts and SDK are licensed under [AGPL-3.0-or-later](LICENSE).
