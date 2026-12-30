@@ -69,7 +69,7 @@ out = 'out-prod'
 bytecode_hash = 'none'
 cbor_metadata = false
 
-# .github/workflows/test.yml sets FOUNDRY_PROFILE: ci. Declared explicitly so it
+# .github/workflows/ci.yml sets FOUNDRY_PROFILE: ci. Declared explicitly so it
 # resolves to a real profile instead of silently falling back to default.
 [profile.ci]
 
